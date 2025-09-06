@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - French LMS</title>
+  <link rel="stylesheet" href="contact.css">
+
+  <!-- ✅ Font Awesome for footer icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ✅ Spinner inside button */
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid #fff;
+      border-top: 2px solid transparent;
+      border-radius: 50%;
+      display: inline-block;
+      animation: spin 0.8s linear infinite;
+      vertical-align: middle;
+      margin-left: 8px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    #sendBtn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">🇫🇷 French LMS</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="courses.html">Courses</a>
+      <a href="contact.html" class="active">Contact</a>
+      <a href="blog.html">Blog</a>
+      <a href="about us.html">About Us</a>
+      <a href="more.html">More</a>
+      <a href="signincontent.html">Sign In</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>📩 Contact Us</h1>
+      <p>We’d love to hear from you! Get in touch for any queries, support, or collaboration.</p>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact-container">
+    <div class="contact-info">
+      <h2>📍 Our Details</h2>
+      <p><strong>Address:</strong> 123 Rue de Paris, France</p>
+      <p><strong>Email:</strong> support@frenchlms.com</p>
+      <p><strong>Phone:</strong> +33 1 23 45 67 89</p>
+    </div>
+
+    <div class="contact-form">
+      <h2>✉️ Send Us a Message</h2>
+      <!-- ✅ Updated form with spinner -->
+      <form id="contactForm">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+        
+        <button type="submit" id="sendBtn">
+          <span class="btn-text">Send Message</span>
+          <span class="spinner" style="display: none;"></span>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ✅ Footer with social icons -->
+  <footer>
+    <p>© 2025 French LMS | Learn French with Confidence</p>
+    <div class="socials">
+      <a href="#"><i class="fab fa-facebook fa-2x"></i></a>
+      <a href="#"><i class="fab fa-instagram fa-2x"></i></a>
+      <a href="#"><i class="fab fa-twitter fa-2x"></i></a>
+      <a href="#"><i class="fab fa-linkedin fa-2x"></i></a>
+      <a href="https://goo.gl/maps/4Q8b8VxXzV6qjM9A8" target="_blank">
+        <i class="fas fa-map-marked-alt fa-2x"></i>
+      </a>
+    </div>
+  </footer>
+
+  <!-- ✅ Rotating background script -->
+  <script>
+    const backgrounds = [
+      "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1508057198894-247b23fe5ade?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=80"
+    ];
+
+    let current = 0;
+    const hero = document.querySelector(".hero");
+
+    function changeBackground() {
+      hero.style.backgroundImage = `url('${backgrounds[current]}')`;
+      hero.style.transition = "background-image 1s ease-in-out";
+      current = (current + 1) % backgrounds.length;
+    }
+
+    // First load
+    changeBackground();
+    // Change every 5 seconds
+    setInterval(changeBackground, 5000);
+  </script>
+
+  <!-- ✅ Contact form JS with spinner -->
+  <script>
+    document.getElementById("contactForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const sendBtn = document.getElementById("sendBtn");
+      const spinner = sendBtn.querySelector(".spinner");
+
+      // Show spinner
+      spinner.style.display = "inline-block";
+      sendBtn.disabled = true;
+
+      const name = e.target.name.value;
+      const email = e.target.email.value;
+      const message = e.target.message.value;
+
+      try {
+        const res = await fetch("http://localhost:5000/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, email, message })
+        });
+
+        const data = await res.json();
+        alert(data.message || "✅ Message sent successfully!");
+        e.target.reset();
+      } catch (err) {
+        alert("❌ Failed to send message. Check server logs.");
+      } finally {
+        // Hide spinner
+        spinner.style.display = "none";
+        sendBtn.disabled = false;
+      }
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,358 @@
+/* =======================
+   General Reset & Defaults
+======================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", Arial, sans-serif;
+}
+
+body {
+  line-height: 1.6;
+  color: #fff;
+  text-align: center;
+  background: none;  /* ✅ Removed gradient background */
+  overflow-x: hidden;
+  min-height: 100vh;
+  transition: all 0.3s ease;
+}
+
+/* Smooth animated gradient background */
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* =======================
+   Navbar
+======================= */
+.navbar {
+  background: #1a1a1a;
+  color: white;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar .logo {
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.navbar .nav-links {
+  display: flex;
+  gap: 20px;
+}
+
+.navbar .nav-links a {
+  color: white;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.navbar .nav-links a:hover,
+.navbar .nav-links a.active {
+  color: #ffcc00;
+}
+
+.hamburger {
+  display: none;
+  cursor: pointer;
+  font-size: 22px;
+}
+
+/* Responsive Navbar */
+@media (max-width: 768px) {
+  .navbar .nav-links {
+    display: none;
+    flex-direction: column;
+    gap: 15px;
+    background: #1a1a1a;
+    position: absolute;
+    top: 60px;
+    right: 20px;
+    padding: 20px;
+    border-radius: 8px;
+  }
+  .navbar .nav-links.active {
+    display: flex;
+  }
+  .hamburger {
+    display: block;
+  }
+}
+
+/* =======================
+   Hero Section
+======================= */
+.container {
+  text-align: center;
+  padding: 100px 20px 70px;
+  background: rgba(255,255,255,0.12);
+  margin: 2rem auto;
+  max-width: 900px;
+  border-radius: 15px;
+  box-shadow: 0 6px 25px rgba(0,0,0,0.15);
+  color: #fff;
+
+  font-family: "Montserrat", "Poppins", Arial, sans-serif; /* modern professional font */
+  font-weight: 400;
+  letter-spacing: 0.5px; /* cleaner spacing */
+}
+
+.container h1 {
+  font-size: 3rem;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+  background: linear-gradient(to right, #1abc9c, #2ecc71);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: pulseTealGreen 2s infinite;
+}
+
+@keyframes pulseTealGreen {
+  0%, 100% { text-shadow: 0 0 5px #1abc9c; }
+  50% { text-shadow: 0 0 20px #2ecc71; }
+}
+
+
+
+.container p {
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+  opacity: 0.9;
+  max-width: 600px;
+  margin: auto;
+}
+
+.container .buttons a {
+  display: inline-block;
+  margin: 8px;
+  padding: 8px 20px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  font-family: "Poppins", Arial, sans-serif; /* modern professional font */
+  color: #222; /* darker text for contrast */
+  background: transparent;
+  border: 2px solid #3498db; /* new border color */
+  transition: all 0.35s ease-in-out;
+}
+
+.container .buttons a:hover {
+  transform: scale(1.07);
+  background: linear-gradient(135deg, #3498db, #8e44ad); /* blue to purple gradient */
+  color: #fff; /* white text on hover */
+  border-color: transparent;
+}
+
+
+
+/* =======================
+   Stats Section
+======================= */
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  padding: 60px 20px;
+  flex-wrap: wrap;
+}
+.stat-box {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease;
+  min-width: 180px;
+  color: #fff;
+}
+.stat-box.visible { opacity: 1; transform: translateY(0); }
+.stat-box .icon { font-size: 2.5rem; margin-bottom: 10px; }
+.stat-box h2 { font-size: 2.2rem; margin-bottom: 10px; }
+.stat-box p { font-size: 1rem; }
+/* Background Video */
+#bgVideo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;   /* Fill screen, crop if needed */
+  z-index: -1;
+  filter: brightness(0.6); /* darken for readability */
+}
+
+/* =======================
+   Courses Section
+======================= */
+.courses {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  padding: 3rem 2rem;
+  max-width: 1100px;
+  margin: auto;
+}
+.course-card {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.6s ease;
+  color: #fff;
+}
+.course-card.visible { opacity: 1; transform: translateY(0); }
+.course-card h2 {
+  margin-bottom: 0.8rem;
+  color: #e67e22; /* soft orange */
+}
+
+
+
+.course-card p { margin-bottom: 15px; }
+.course-card button {
+  margin-top: 1rem;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 20px;
+  background: #ef4135;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.course-card button:hover { background: #ffdf6c; color: #000; }
+
+/* =======================
+   FAQ Section
+======================= */
+.faq {
+  background: rgba(255,255,255,0.12);
+  padding: 60px 20px;
+  text-align: center;
+  border-radius: 12px;
+  margin: 3rem auto;
+  max-width: 1000px;
+}
+.faq h2 { margin-bottom: 20px; font-size: 2rem; }
+.faq-item { max-width: 600px; margin: 10px auto; text-align: left; }
+.faq-question {
+  width: 100%; background: #fff; padding: 15px;
+  font-weight: bold; border: none; border-radius: 12px;
+  cursor: pointer; box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+  transition: 0.3s; color: #333;
+}
+.faq-question:hover { background: #e3f2fd; }
+.faq-answer {
+  display: none; padding: 15px; margin-top: 5px;
+  background: #fafafa; border-radius: 10px;
+  font-size: 0.95rem; color: #555;
+}
+.faq-answer.active { display: block; animation: fadeIn 0.4s ease; }
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(-5px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+/* Testimonials Section */
+.testimonials {
+  text-align: center;
+  padding: 60px 20px;
+  background: rgba(255, 255, 255, 0.05); /* almost transparent background */
+}
+
+.testimonials h2 {
+  font-size: 2rem;
+  margin-bottom: 40px;
+  color: #fff; /* make it white so it stands out on video */
+  font-family: "Poppins", sans-serif;
+}
+
+.testimonial {
+  max-width: 600px;
+  margin: 20px auto;
+  background: rgba(255, 255, 255, 0.2); /* transparent white card */
+  backdrop-filter: blur(6px); /* glassy effect */
+  -webkit-backdrop-filter: blur(6px);
+  padding: 25px 30px;
+  border-radius: 15px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  text-align: left;
+  position: relative;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.testimonial:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
+.testimonial p {
+  font-style: italic;
+  color: #f1f1f1; /* light text for contrast */
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+.testimonial h4 {
+  text-align: right;
+  font-weight: bold;
+  color: #ffdf6c; /* golden accent color */
+}
+
+/* Optional: Add quote icon */
+.testimonial::before {
+  content: "❝";
+  font-size: 2.5rem;
+  color: #ffdf6c;
+  position: absolute;
+  top: 10px;
+  left: 20px;
+  opacity: 0.3;
+}
+
+
+/* =======================
+   Footer
+======================= */
+footer {
+  text-align: center;
+  padding: 1.5rem;
+  background: rgba(0,0,0,0.8);
+  color: white;
+  margin-top: 2rem;
+}
+
+/* =======================
+   Back to Top Button
+======================= */
+#backToTop {
+  display: none;
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  padding: 12px 15px;
+  font-size: 18px;
+  border: none;
+  background: #e74c3c;
+  color: #fff;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  transition: 0.3s;
+}
+#backToTop:hover { background: #c0392b; transform: scale(1.1); }
+
+/* =======================
+   Dark Mode
+======================= */
+.dark-mode { background: #1a1a1a; color: #eee; }
+.dark-mode .navbar { background: rgba(30,30,30,0.9); }
+.dark-mode .course-card { background: rgba(40,40,40,0.85); }
+.dark-mode .faq { background: #222; }
+.dark-mode .faq-question { background: #333; color: #eee; }
+.dark-mode footer { background: #000; }

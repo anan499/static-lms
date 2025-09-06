@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - French LMS</title>
+  <link rel="stylesheet" href="contact.css">
+
+  <!-- ✅ Font Awesome for footer icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">🇫🇷 French LMS</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="courses.html">Courses</a>
+      <a href="tutor.html">Tutors</a>
+      <a href="contact.html" class="active">Contact</a>
+  <a href="blog.html">Blog</a>
+  <a href="about us.html">About Us</a>
+  <a href="more.html">More</a>
+  <a href="signincontent.html">Sign In</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>📩 Contact Us</h1>
+      <p>We’d love to hear from you! Get in touch for any queries, support, or collaboration.</p>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact-container">
+    <div class="contact-info">
+      <h2>📍 Our Details</h2>
+      <p><strong>Address:</strong> 123 Rue de Paris, France</p>
+      <p><strong>Email:</strong> support@frenchlms.com</p>
+      <p><strong>Phone:</strong> +33 1 23 45 67 89</p>
+    </div>
+
+    <div class="contact-form">
+      <h2>✉️ Send Us a Message</h2>
+      <form>
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea rows="5" placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ✅ Footer with same social icons -->
+  <footer>
+    <p>© 2025 French LMS | Learn French with Confidence</p>
+    <div class="socials">
+      <a href="#"><i class="fab fa-facebook fa-2x"></i></a>
+      <a href="#"><i class="fab fa-instagram fa-2x"></i></a>
+      <a href="#"><i class="fab fa-twitter fa-2x"></i></a>
+      <a href="#"><i class="fab fa-linkedin fa-2x"></i></a>
+    </div>
+  </footer>
+
+  <script>
+    const backgrounds = [
+      "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1200&q=80", // Paris street
+      "https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&fit=crop&w=1200&q=80", // Classroom
+      "https://images.unsplash.com/photo-1508057198894-247b23fe5ade?auto=format&fit=crop&w=1200&q=80", // Eiffel Tower daytime
+      "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=80"  // French library
+    ];
+
+    let current = 0;
+    const hero = document.querySelector(".hero");
+
+    function changeBackground() {
+      hero.style.backgroundImage = `url('${backgrounds[current]}')`;
+      hero.style.transition = "background-image 1s ease-in-out";
+      current = (current + 1) % backgrounds.length;
+    }
+
+    // First load
+    changeBackground();
+    // Change every 5 seconds
+    setInterval(changeBackground, 5000);
+  </script>
+
+</body>
+</html>

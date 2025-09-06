@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>French Learning Blog</title>
+  <link rel="stylesheet" href="blog.css" />
+</head>
+<body>
+
+  
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">🌍 French Learning Blog</div>
+    <div class="hamburger" onclick="toggleMenu()">☰</div>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="courses.html">Courses</a>
+      <a href="contact.html">Contact</a>
+<a href="blog.html" class="active">Blog</a>
+  <a href="about us.html">About Us</a>
+  <a href="more.html">More</a>
+  <a href="signincontent.html">Sign In</a>
+
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header class="header">
+    <h1>🇫🇷 French Learning Blog</h1>
+    <p class="subtitle">Tips, lessons, and cultural insights for mastering French</p>
+  </header>
+
+  <div class="dynamic-greeting" id="dynamicGreeting"></div>
+  <!-- Blog Section -->
+  <main class="container">
+    <section class="blog-list" id="blog-container">
+      <!-- Static Blog Cards -->
+      <div class="blog-card">
+        <img src="https://images.unsplash.com/photo-1546412414-8035e1776cda?auto=format&fit=crop&w=600&q=80" alt="French Greetings">
+        <div class="content">
+          <h2>Mastering French Greetings</h2>
+          <p>Learn how to greet people in French like a native speaker with essential phrases such as Bonjour, Salut, and Bonsoir.</p>
+          <a href="greetings.html" class="btn">Read More</a>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=600&q=80" alt="French Tips">
+        <div class="content">
+          <h2>Top 5 Tips for Learning French</h2>
+          <p>Discover the best strategies to speed up your French learning, from daily practice to immersing yourself in the language.</p>
+          <a href="greetings.html" class="btn">Read More</a>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <img src="https://images.unsplash.com/photo-1505761671935-60b3a7427bad?auto=format&fit=crop&w=600&q=80" alt="French Culture">
+        <div class="content">
+          <h2>Exploring French Culture</h2>
+          <p>Dive into French traditions, food, and customs that will help you understand the language in its cultural context.</p>
+          <a href="greetings.html" class="btn">Read More</a>
+        </div>
+      </div>
+      <!-- Dynamic blog posts from blog.json will load below -->
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 French Learning Blog | Learn French with us 🌍</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // Toggle Navbar
+    function toggleMenu() {
+      document.getElementById("navLinks").classList.toggle("active");
+    }
+
+    // Load Blogs Dynamically from blog.json
+    fetch("blog.json")
+      .then(response => response.json())
+      .then(blogs => {
+        const container = document.getElementById("blog-container");
+        blogs.forEach(blog => {
+          const card = document.createElement("a");
+          card.href = blog.link;
+          card.className = "blog-card";
+          card.innerHTML = `
+            <img src="${blog.image}" alt="${blog.title}">
+            <div class="content">
+              <h2>${blog.title}</h2>
+              <p>${blog.desc}</p>
+              <span class="btn">Read More →</span>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      })
+      .catch(err => console.error("Error loading blogs:", err));
+       function setDynamicGreeting() {
+      const now = new Date();
+      const hour = now.getHours();
+      let greeting = "";
+
+      if (hour >= 5 && hour < 12) {
+        greeting = "☀️ Bonjour ! (Good Morning)";
+      } else if (hour >= 12 && hour < 18) {
+        greeting = "🌞 Bon après-midi ! (Good Afternoon)";
+      } else if (hour >= 18 && hour < 22) {
+        greeting = "🌙 Bonsoir ! (Good Evening)";
+      } else {
+        greeting = "😴 Bonne nuit ! (Good Night)";
+      }
+
+      document.getElementById("dynamicGreeting").textContent = greeting;
+    }
+
+    setDynamicGreeting();
+  </script>
+</body>
+</html>

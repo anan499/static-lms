@@ -1,0 +1,20 @@
+[
+  {
+    "title": "5 Tips to Master French Pronunciation",
+    "desc": "Improve your accent and sound like a native with these practical tips.",
+    "image": "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=600&q=80",
+    "link": "greetings.html"
+  },
+  {
+    "title": "Top 20 Must-Know French Phrases",
+    "desc": "Learn the most common expressions for travel, study, and daily life.",
+    "image": "https://images.unsplash.com/photo-1508780709619-79562169bc64?auto=format&fit=crop&w=600&q=80",
+    "link": "greetings.html"
+  },
+  {
+    "title": "Discover French Culture Through Cinema",
+    "desc": "Explore how French movies can help you learn language + culture together.",
+    "image": "https://images.unsplash.com/photo-1473187983305-f615310e7daa?auto=format&fit=crop&w=600&q=80",
+    "link": "greetings.html"
+  }
+]

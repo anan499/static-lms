@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>French Learning Platform</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ 
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="logo">🌍 French Language Learning</div>
+    <div class="hamburger" onclick="toggleMenu()">☰</div>
+    <div class="nav-links" id="navLinks">
+  <a href="index.html">Home</a>
+  <a href="courses.html">Courses</a>
+  <a href="contact.html">Contact</a>
+  <a href="blog.html">Blog</a>
+  <a href="about us.html">About Us</a>
+  <a href="more.html">More</a>
+  <a href="signincontent.html">Sign In</a>
+  <button id="theme-toggle">🌙</button>
+    </div>
+  </nav>
+
+  <!-- Hero Section with Typing Effect -->
+  <div class="container">
+    <h1><span id="typed"></span></h1>
+    <p>
+      Learn French online with interactive lessons, expert tutors, and a vibrant
+      community. Improve step by step at your own pace.
+    </p>
+    <div class="buttons">
+     
+    </div>
+  </div>
+
+  <!-- Courses Section -->
+  <section class="courses">
+    <div class="course-card">
+      <h2>French Basics</h2>
+      <p>Start with simple vocabulary, phrases, and grammar.</p>
+      <button>Enroll Now</button>
+    </div>
+    <div class="course-card">
+      <h2>Intermediate French</h2>
+      <p>Improve your speaking, listening, and comprehension skills.</p>
+      <button>Enroll Now</button>
+    </div>
+    <div class="course-card">
+      <h2>Advanced French</h2>
+      <p>Master advanced grammar, idioms, and conversational fluency.</p>
+      <button>Enroll Now</button>
+    </div>
+  </section>
+
+  <!-- Background Video -->
+  <video autoplay muted loop id="bgVideo">
+    <source src="blog.mp4" type="video/mp4">
+    Your browser does not support HTML5 video.
+  </video>
+
+  <!-- Features Section -->
+  <section class="features">
+    <div class="feature-box">
+      <h2>📘 Interactive Lessons</h2>
+      <p>Engage with fun, interactive lessons designed to make learning simple and effective.</p>
+    </div>
+    <div class="feature-box">
+      <h2>👨‍🏫 Expert Tutors</h2>
+      <p>Learn directly from native speakers and certified teachers.</p>
+    </div>
+    <div class="feature-box">
+      <h2>🌐 Global Community</h2>
+      <p>Practice with learners around the world and improve together.</p>
+    </div>
+  </section>
+
+  <!-- Stats Counters Section -->
+  <section class="stats">
+    <div class="stat-box">
+      <div class="icon">⏳</div>
+      <h2 class="counter" data-target="22">0</h2>
+      <p>Years of Excellence</p>
+    </div>
+    <div class="stat-box">
+      <div class="icon">👩‍🎓</div>
+      <h2 class="counter" data-target="1500">0</h2>
+      <p>Students Enrolled</p>
+    </div>
+    <div class="stat-box">
+      <div class="icon">⏱️</div>
+      <h2 class="counter" data-target="12000">0</h2>
+      <p>Hours Delivered</p>
+    </div>
+    <div class="stat-box">
+      <div class="icon">🏆</div>
+      <h2 class="counter" data-target="800">0</h2>
+      <p>Certifications Earned</p>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials">
+    <h2>What Our Students Say</h2>
+    <div class="testimonial">
+      <p>“Salut! Je m’appelle Priya. J’ai vingt neuf ans 😅<br>
+        I am Priya (29), from Jagadhri, Haryana. I heard about Mrs. Shivani from one of my relatives. 
+        It’s been around a month only I started A1 level in her guidance, moreover, it’s her 22 years of experience 
+        that helps in learning small nuances about the language.!”</p>
+      <h4>- Priya, 🇮🇳</h4>
+    </div>
+    <div class="testimonial">
+      <p>"Bonjour! I’m Aakriti from Brampton. I joined the platform to strengthen my basics before moving to Canada. 
+      The lessons were super interactive, and within months I was confident enough to hold conversations in French. 
+      It’s been a life-changing experience!”</p>
+      <h4>- Aakriti, Brampton</h4>
+    </div>
+    <div class="testimonial">
+      <p>“The best part was practicing live with native speakers.”</p>
+      <h4>- Marie, 🇫🇷</h4>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="faq">
+    <h2>❓ Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <button class="faq-question">How long will it take to learn French? ▼</button>
+      <div class="faq-answer">It depends on your dedication, but most students reach conversational fluency in 6-12 months.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">Are the lessons beginner-friendly? ▼</button>
+      <div class="faq-answer">Absolutely! We start from the basics and gradually move to advanced concepts.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">Do you provide certificates? ▼</button>
+      <div class="faq-answer">Yes, upon course completion you will receive a globally recognized certificate.</div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Language Learning | All Rights Reserved</p>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button id="backToTop">⬆</button>
+
+  <!-- Scripts -->
+  <script>
+    // Toggle Navbar Menu
+    function toggleMenu() {
+      document.getElementById("navLinks").classList.toggle("active");
+    }
+
+    // Typing Effect
+    const words = ["Bienvenue!", "Learn French Today 🇫🇷", "Master French Easily ✨"];
+    let i = 0, j = 0, currentWord = "", isDeleting = false;
+    function typeEffect() {
+      currentWord = words[i];
+      document.getElementById("typed").textContent = currentWord.substring(0, j);
+      if (!isDeleting && j < currentWord.length) {
+        j++;
+        setTimeout(typeEffect, 150);
+      } else if (isDeleting && j > 0) {
+        j--;
+        setTimeout(typeEffect, 100);
+      } else {
+        isDeleting = !isDeleting;
+        if (!isDeleting) i = (i + 1) % words.length;
+        setTimeout(typeEffect, 800);
+      }
+    }
+    typeEffect();
+
+    // FAQ Accordion
+    document.querySelectorAll(".faq-question").forEach(btn => {
+      btn.addEventListener("click", () => {
+        btn.nextElementSibling.classList.toggle("active");
+      });
+    });
+
+    // Back to Top
+    const backToTop = document.getElementById("backToTop");
+    window.onscroll = () => {
+      backToTop.style.display = window.scrollY > 200 ? "block" : "none";
+    };
+    backToTop.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
+
+    // Dark/Light Mode Toggle
+    const themeBtn = document.getElementById("theme-toggle");
+    themeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark-mode");
+      themeBtn.textContent = document.body.classList.contains("dark-mode") ? "☀️" : "🌙";
+    });
+
+    // Scroll Animation for Courses
+    const cards = document.querySelectorAll('.course-card');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.2 });
+    cards.forEach(card => observer.observe(card));
+
+    // Stats Counter Animation
+    const counters = document.querySelectorAll('.counter');
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const counter = entry.target;
+          const target = +counter.getAttribute("data-target");
+          let count = 0;
+          const updateCounter = () => {
+            const increment = Math.ceil(target / 200);
+            if (count < target) {
+              count += increment;
+              counter.innerText = count;
+              setTimeout(updateCounter, 20);
+            } else {
+              counter.innerText = target;
+            }
+          };
+          counter.parentElement.classList.add("visible");
+          updateCounter();
+          counterObserver.unobserve(counter);
+        }
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(counter => counterObserver.observe(counter));
+  </script>
+</body>
+</html>

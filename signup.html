@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up - French Language Learning</title>
+  <link rel="stylesheet" href="signup.css"> <!-- Reuse same CSS -->
+</head>
+<body>
+  <!-- Background Video -->
+  <video autoplay muted loop class="background">
+    <source src="33.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+
+  <!-- Sign Up Box -->
+  <div class="signin-box">
+    <h2>Create Account ✨</h2>
+    <p class="subtitle">Start your French journey today!</p>
+
+    <!-- ✅ Signup form -->
+    <form id="signupForm">
+      <div class="input-group">
+        <input type="text" id="name" required>
+        <label>Full Name</label>
+      </div>
+
+      <div class="input-group">
+        <input type="email" id="email" required>
+        <label>Email</label>
+      </div>
+
+      <div class="input-group">
+        <input type="password" id="password" required>
+        <label>Password</label>
+      </div>
+
+      <div class="input-group">
+        <input type="password" id="confirmPassword" required>
+        <label>Confirm Password</label>
+      </div>
+
+      <button type="submit">Sign Up</button>
+    </form>
+
+    <div class="social-login">
+      <p>Or sign up with</p>
+      <div class="social-buttons">
+        <button class="google">Google</button>
+        <button class="facebook">Facebook</button>
+      </div>
+    </div>
+
+    <p class="signup-text">Already have an account? <a href="signincontent.html">Sign In</a></p>
+  </div>
+
+  <!-- ✅ Form Handling -->
+  <script>
+    document.getElementById("signupForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+      const confirmPassword = document.getElementById("confirmPassword").value;
+
+      if (password !== confirmPassword) {
+        alert("Passwords do not match!");
+        return;
+      }
+
+      try {
+        const res = await fetch("http://localhost:5000/signup", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, email, password })
+        });
+
+        const data = await res.json();
+        alert(data.message);
+      } catch (err) {
+        alert("Error connecting to server. Please try again.");
+        console.error(err);
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,272 @@
+/* =======================
+   General Styling
+======================= */
+body {
+  margin: 0;
+  font-family: "Arial", sans-serif;
+  line-height: 1.6;
+  background: #f9f9f9;
+  color: #333;
+}
+
+h1, h2, h3, h4 {
+  margin-bottom: 10px;
+}
+
+/* =======================
+   Navbar
+======================= */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #222;
+  color: white;
+  padding: 15px 40px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar .logo {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.navbar .nav-links a {
+  color: white;
+  text-decoration: none;
+  margin-left: 20px;
+  transition: 0.3s;
+}
+
+.navbar .nav-links a:hover {
+  color: #f9d342;
+}
+
+/* =======================
+   Hero Section
+======================= */
+.hero {
+  height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  background: url("https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1600&q=80") 
+              no-repeat center center/cover;
+  background-attachment: fixed; /* Parallax effect */
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  font-size: 1.2rem;
+}
+
+/* =======================
+   Courses
+======================= */
+.explore-courses {
+  padding: 60px 40px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  background: #fff;
+}
+
+.course {
+  background: #f4f4f4;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  transition: transform 0.3s;
+}
+
+.course:hover {
+  transform: translateY(-5px);
+}
+
+/* =======================
+   Features
+======================= */
+.features {
+  padding: 60px 40px;
+  background: url("https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1600&q=80") fixed center/cover;
+  color: white;
+  text-align: center;
+}
+
+.feature-box {
+  background: rgba(0,0,0,0.6);
+  margin: 20px auto;
+  padding: 20px;
+  border-radius: 10px;
+  max-width: 500px;
+}
+
+/* =======================
+   Video Section
+======================= */
+.video-tutorial {
+  padding: 60px 40px;
+  text-align: center;
+  background: #fff;
+}
+
+.video-tutorial h2 {
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.video-container {
+  display: flex;
+  justify-content: center;
+}
+
+.video-container iframe {
+  width: 80%;
+  max-width: 700px;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* =======================
+   Testimonials
+======================= */
+.testimonials {
+  background: #f0f0f0;
+  padding: 60px 40px;
+  text-align: center;
+}
+
+.testimonial {
+  background: white;
+  padding: 20px;
+  margin: 20px auto;
+  border-radius: 10px;
+  max-width: 600px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  font-style: italic;
+  transition: transform 0.3s;
+}
+
+.testimonial:hover {
+  transform: scale(1.05);
+}
+
+.testimonial h4 {
+  margin-top: 15px;
+  font-weight: bold;
+  color: #555;
+}
+
+/* =======================
+   Events Section
+======================= */
+.events {
+  padding: 60px 40px;
+  text-align: center;
+  background: #fff;
+}
+
+.events ul {
+  list-style: none;
+  padding: 0;
+}
+
+.events li {
+  background: #f9d342;
+  color: #222;
+  padding: 12px 20px;
+  margin: 10px auto;
+  max-width: 400px;
+  border-radius: 8px;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+.events li:hover {
+  background: #f7c600;
+}
+
+/* =======================
+   Call To Action
+======================= */
+.cta {
+  background: #222;
+  color: white;
+  text-align: center;
+  padding: 60px 40px;
+}
+
+.cta h2 {
+  margin-bottom: 20px;
+}
+
+.cta-btn {
+  display: inline-block;
+  background: #f9d342;
+  color: #222;
+  padding: 12px 25px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.cta-btn:hover {
+  background: #f7c600;
+}
+/* =======================
+   Scroll Animations
+======================= */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 1s ease-out, transform 1s ease-out;
+}
+
+.fade-in.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.slide-up {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 1s ease-out, transform 1s ease-out;
+}
+
+.slide-up.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* =======================
+   Footer
+======================= */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #222;
+  color: white;
+  font-size: 0.9rem;
+}

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Courses - French Language Learning</title>
+  <link rel="stylesheet" href="more.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="logo">🌍 French Language Learning</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="courses.html">Courses</a>
+      <a href="contact.html">Contact</a>
+     
+  <a href="blog.html">Blog</a>
+  <a href="about us.html">About Us</a>
+  <a href="more.html">More</a>
+  <a href="signincontent.html">Sign In</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section with Parallax -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Explore Our Courses</h1>
+      <p>Dive deeper into French learning with tailored programs for every level.</p>
+    </div>
+  </section>
+
+  <!-- Detailed Courses Section -->
+  <section class="explore-courses">
+    <div class="course">
+      <h2>French Basics</h2>
+      <p>Start your journey with everyday vocabulary, greetings, and beginner grammar.</p>
+    </div>
+    <div class="course">
+      <h2>Intermediate French</h2>
+      <p>Build confidence in speaking and listening, expand vocabulary, and practice conversations.</p>
+    </div>
+    <div class="course">
+      <h2>Advanced French</h2>
+      <p>Master complex grammar, idiomatic expressions, and prepare for real-world fluency.</p>
+    </div>
+  </section>
+
+  <!-- Features with Parallax Background -->
+  <section class="features">
+    <h2>Why Choose Us?</h2>
+    <div class="feature-box">
+      <h3>📘 Interactive Lessons</h3>
+      <p>Fun and engaging lessons that keep you motivated.</p>
+    </div>
+    <div class="feature-box">
+      <h3>👨‍🏫 Expert Tutors</h3>
+      <p>Certified teachers and native speakers guide you step by step.</p>
+    </div>
+    <div class="feature-box">
+      <h3>🌐 Global Community</h3>
+      <p>Connect with learners worldwide and practice together.</p>
+    </div>
+  </section>
+
+  <!-- New Section: Video Tutorial -->
+  <section class="video-tutorial">
+    <h2>🎥 Watch a Free Introductory French Lesson</h2>
+    <div class="video-container">
+      <iframe width="560" height="315" src="https://www.youtube.com/embed/3RExgAjv9VY" 
+        title="French Tutorial" frameborder="0" allowfullscreen></iframe>
+    </div>
+  </section>
+
+  <!-- New Section: Testimonials -->
+  <section class="testimonials">
+    <h2>🌟 What Our Students Say</h2>
+    <div class="testimonial">
+      <p>"I never thought learning French could be this fun. The tutors are amazing!"</p>
+      <h4>- Priya, India</h4>
+    </div>
+    <div class="testimonial">
+      <p>"Within 3 months, I was confidently speaking French with locals in Paris!"</p>
+      <h4>- Alex, USA</h4>
+    </div>
+  </section>
+
+  <!-- New Section: Upcoming Events -->
+  <section class="events">
+    <h2>📅 Upcoming Free Demo Classes</h2>
+    <ul>
+      <li>Beginner Class – Sept 5, 2025</li>
+      <li>Conversational French – Sept 10, 2025</li>
+      <li>French for Travel – Sept 15, 2025</li>
+    </ul>
+  </section>
+
+  <!-- Call To Action -->
+  <section class="cta">
+    <h2>Start Your French Learning Journey Today!</h2>
+    <a href="signincontent.html" class="cta-btn">Join Now</a>
+  </section>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const elements = document.querySelectorAll(".fade-in, .slide-up");
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("show");
+          observer.unobserve(entry.target); // animate once
+        }
+      });
+    }, { threshold: 0.2 });
+
+    elements.forEach(el => observer.observe(el));
+  });
+</script>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Language Learning | All Rights Reserved</p>
+  </footer>
+</body>
+</html>

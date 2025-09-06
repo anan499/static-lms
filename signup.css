@@ -1,0 +1,227 @@
+/* =======================
+   General Reset
+======================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", Arial, sans-serif;
+}
+
+/* =======================
+   Background Video
+======================= */
+body, html {
+  height: 100%;
+  overflow: hidden;
+}
+
+.background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+
+/* =======================
+   Signin / Signup Box
+======================= */
+/* =======================
+   Signin / Signup Box
+======================= */
+.signin-box {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.55); /* more transparent */
+  padding: 35px 28px; /* reduced padding */
+  width: 340px; /* smaller width */
+  border-radius: 15px;
+  text-align: center;
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+.signin-box h2 {
+  margin-bottom: 10px;
+  font-size: 24px; /* smaller heading */
+  font-weight: 700;
+  color: #ffdd57;
+}
+
+.signin-box .subtitle {
+  margin-bottom: 20px;
+  font-size: 13px; /* smaller subtitle */
+  color: #ddd;
+}
+
+
+/* =======================
+   Input Fields
+======================= */
+.input-group {
+  margin-bottom: 18px; /* slightly reduced */
+  text-align: left;
+}
+
+.input-group label {
+  font-size: 13px; /* smaller label */
+}
+
+.input-group input {
+  width: 100%;
+  padding: 10px 12px; /* smaller padding */
+  font-size: 14px; /* smaller text */
+  border-radius: 8px;
+}
+.input-group input:hover {
+  border-color: #888;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.input-group input:focus {
+  border-color: #ffdd57;
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 0 6px rgba(255, 221, 87, 0.6);
+}
+
+
+/* Floating label effect */
+.input-group input:focus ~ label,
+.input-group input:valid ~ label {
+  top: -10px;
+  font-size: 12px;
+  color: #ffdd57;
+}
+
+.input-group input:focus {
+  border-bottom: 2px solid #ffdd57;
+}
+
+/* =======================
+   Buttons
+======================= */
+button {
+  position: relative;
+  width: 100%;
+  padding: 12px;
+  font-size: 14px;
+  border-radius: 8px;
+  font-weight: bold;
+  transition: background 0.3s;
+  overflow: hidden;
+}
+.spinner {
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top: 3px solid #ffdd57;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  animation: spin 0.8s linear infinite;
+
+  position: absolute;   /* Center inside button */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+@keyframes spin {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Hide button text when loading */
+button.loading .btn-text {
+  visibility: hidden;
+}
+
+button.loading {
+  opacity: 0.8;
+  cursor: not-allowed;
+}
+button:hover {
+  background: linear-gradient(135deg, #ffc107, #ffdd57);
+  box-shadow: 0 4px 12px rgba(255, 221, 87, 0.5);
+  transform: translateY(-2px);
+}
+
+/* =======================
+   Options (Remember/Forgot)
+======================= */
+.options {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 15px;
+  font-size: 13px;
+  color: #ccc;
+}
+
+.options a {
+  color: #ffdd57;
+  text-decoration: none;
+}
+
+.options a:hover {
+  text-decoration: underline;
+}
+
+/* =======================
+   Social Login
+======================= */
+.social-login {
+  margin-top: 25px;
+}
+
+.social-login p {
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: #ccc;
+}
+
+.social-buttons {
+  display: flex;
+  justify-content: space-between;
+}
+
+.social-buttons button {
+  width: 48%;
+  padding: 10px;
+  border-radius: 20px;
+  font-size: 14px;
+  background: #fff;
+  color: #333;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.social-buttons .google:hover {
+  background: #db4437;
+  color: #fff;
+}
+
+.social-buttons .facebook:hover {
+  background: #3b5998;
+  color: #fff;
+}
+
+/* =======================
+   Signup / Signin Text
+======================= */
+.signup-text {
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+.signup-text a {
+  color: #ffdd57;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.signup-text a:hover {
+  text-decoration: underline;
+}
