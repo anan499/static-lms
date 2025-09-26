@@ -10,7 +10,10 @@
  
   <!-- Navigation -->
   <nav class="navbar">
-    <div class="logo">🌍 French Language Learning</div>
+     <div class="logo">
+   <img src="logo1.jpg" alt="Logo" class="logo-img"> 
+    French Language Learning
+  </div>
     <div class="hamburger" onclick="toggleMenu()">☰</div>
     <div class="nav-links" id="navLinks">
   <a href="index.html">Home</a>
@@ -35,6 +38,13 @@
      
     </div>
   </div>
+
+  <!-- Motivational Quotes Section -->
+<section class="quotes">
+  <h2>💡 Motivation for You</h2>
+  <p id="quote-display">Loading quote...</p>
+</section>
+
 
   <!-- Courses Section -->
   <section class="courses">
@@ -123,22 +133,10 @@
     </div>
   </section>
 
-  <!-- FAQ Section -->
-  <section class="faq">
-    <h2>❓ Frequently Asked Questions</h2>
-    <div class="faq-item">
-      <button class="faq-question">How long will it take to learn French? ▼</button>
-      <div class="faq-answer">It depends on your dedication, but most students reach conversational fluency in 6-12 months.</div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-question">Are the lessons beginner-friendly? ▼</button>
-      <div class="faq-answer">Absolutely! We start from the basics and gradually move to advanced concepts.</div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-question">Do you provide certificates? ▼</button>
-      <div class="faq-answer">Yes, upon course completion you will receive a globally recognized certificate.</div>
-    </div>
-  </section>
+  <section class="faq" id="faq-section">
+  <h2>❓ Frequently Asked Questions</h2>
+  <div id="faq-list"></div>
+</section>
 
   <!-- Footer -->
   <footer>
@@ -150,6 +148,28 @@
 
   <!-- Scripts -->
   <script>
+// Motivational Quotes
+const quotes = [
+  "🌟 Success is the sum of small efforts repeated daily.",
+  "📖 Learning another language is like becoming another person. – Haruki Murakami",
+  "🚀 Don’t watch the clock; do what it does. Keep going.",
+  "🎯 Small progress each day leads to big results.",
+  "💬 To learn a language is to have one more window from which to look at the world. – Chinese Proverb",
+  "🔥 Your only limit is your mind."
+];
+
+function showRandomQuote() {
+  const randomIndex = Math.floor(Math.random() * quotes.length);
+  document.getElementById("quote-display").textContent = quotes[randomIndex];
+}
+
+// Show a quote immediately
+showRandomQuote();
+
+// Change quote every 10 seconds
+setInterval(showRandomQuote, 10000);
+
+
     // Toggle Navbar Menu
     function toggleMenu() {
       document.getElementById("navLinks").classList.toggle("active");
@@ -232,6 +252,48 @@
       });
     }, { threshold: 0.5 });
     counters.forEach(counter => counterObserver.observe(counter));
-  </script>
+  const faqList = document.getElementById('faq-list');
+
+  // Default static FAQs
+  const defaultFaqs = [
+    {
+      question: "How long will it take to learn French?",
+      answer: "It depends on your dedication, but most students reach conversational fluency in 6-12 months."
+    },
+    {
+      question: "Are the lessons beginner-friendly?",
+      answer: "Absolutely! We start from the basics and gradually move to advanced concepts."
+    },
+    {
+      question: "Do you provide certificates?",
+      answer: "Yes, upon course completion you will receive a globally recognized certificate."
+    }
+  ];
+
+  // FAQs from admin (saved in localStorage)
+  const adminFaqs = JSON.parse(localStorage.getItem('faqs')) || [];
+
+  // Merge admin FAQs with default FAQs
+  const allFaqs = [...defaultFaqs, ...adminFaqs];
+
+  // Render FAQs
+  allFaqs.forEach(faq => {
+    const faqItem = document.createElement('div');
+    faqItem.classList.add('faq-item');
+    faqItem.innerHTML = `
+      <button class="faq-question">Q: ${faq.question} ▼</button>
+      <div class="faq-answer">${faq.answer}</div>
+    `;
+    faqList.appendChild(faqItem);
+  });
+
+  // Toggle FAQ answers
+  document.querySelectorAll(".faq-question").forEach(btn => {
+    btn.addEventListener("click", () => {
+      btn.nextElementSibling.classList.toggle("active");
+    });
+  });
+</script>
+ 
 </body>
 </html>

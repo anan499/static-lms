@@ -136,7 +136,7 @@ body {
   text-decoration: none;
   font-weight: 600;
   font-size: 0.95rem;
-  font-family: "Poppins", Arial, sans-serif; /* modern professional font */
+  font-family: "Poppins", Arial, sans-serif; 
   color: #222; /* darker text for contrast */
   background: transparent;
   border: 2px solid #3498db; /* new border color */
@@ -145,16 +145,32 @@ body {
 
 .container .buttons a:hover {
   transform: scale(1.07);
-  background: linear-gradient(135deg, #3498db, #8e44ad); /* blue to purple gradient */
-  color: #fff; /* white text on hover */
+  background: linear-gradient(135deg, #3498db, #8e44ad);
+  color: #fff; 
   border-color: transparent;
+}
+
+.faq-answer {
+  display: none;
+  padding: 10px 0 10px 10px;
+  color: #333;
+}
+.faq-answer.active {
+  display: block;
+}
+.faq-question {
+  width: 100%;
+  text-align: left;
+  padding: 10px;
+  cursor: pointer;
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  margin: 5px 0;
 }
 
 
 
-/* =======================
-   Stats Section
-======================= */
 .stats {
   display: flex;
   justify-content: center;
@@ -356,3 +372,17 @@ footer {
 .dark-mode .faq { background: #222; }
 .dark-mode .faq-question { background: #333; color: #eee; }
 .dark-mode footer { background: #000; }
+
+.logo {
+  display: flex;
+  align-items: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.logo-img {
+  height: 40px;   /* adjust size */
+  width: auto;
+  margin-right: 10px;  /* space between image and text */
+  border-radius: 8px;  /* optional: rounded corners */
+}

@@ -1,193 +1,275 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About Us - French Language Learning</title>
-  <link rel="stylesheet" href="aboutus.css">
-</head>
-<body>
-  
-  <!-- Navbar -->
-  <nav class="navbar">
-    <div class="logo">🌍 French Language Learning</div>
-    <div class="nav-links">
-  <a href="index.html">Home</a>
-  <a href="courses.html">Courses</a>
-  <a href="contact.html">Contact</a>
-  <a href="blog.html">Blog</a>
-  <a href="about us.html">About Us</a>
-  <a href="more.html">More</a>
-  <a href="signincontent.html">Sign In</a>
-    </div>
-  </nav>
-
-  <!-- Hero with Parallax -->
-  <section class="hero">
-    <div class="hero-content">
-      <h1>About Us</h1>
-      <p>Your partner in mastering the French language</p>
-    </div>
-  </section>
-
-  <!-- Our Story -->
-  <section class="story fade-in">
-    <h2>Our Story</h2>
-    <p>
-      Founded in 2020 by passionate French teachers and linguists, our platform started as a small
-      online class with just 10 students. Today, we’ve grown into a vibrant community of thousands 
-      of learners worldwide, supported by expert instructors and cutting-edge technology.
-    </p>
-  </section>
-
-  <!-- Mission & Vision -->
-  <section class="mission slide-up">
-    <h2>Our Mission</h2>
-    <p>
-      We are dedicated to making French learning accessible, interactive, and fun 
-      for learners across the globe. Our mission is to help you achieve fluency 
-      with engaging lessons and expert guidance.
-    </p>
-    <h2>Our Vision</h2>
-    <p>
-      To build a global community of confident French speakers, empowering people 
-      with the ability to connect through language and culture.
-    </p>
-  </section>
-
-  <!-- Achievements -->
-  <section class="achievements fade-in">
-    <h2>Our Achievements</h2>
-    <ul>
-      <li>🌟 Over 20,000+ students trained across 30 countries</li>
-      <li>📘 500+ hours of interactive lessons and study materials</li>
-      <li>🏆 Recognized as one of the top online French learning platforms in 2024</li>
-    </ul>
-  </section>
-
-  <!-- Team Section -->
-  <section class="team slide-up">
-    <h2>Meet Our Team</h2>
-    <div class="team-container">
-      <div class="team-member">
-        <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Team Member">
-        <h3>Marie Dupont</h3>
-        <p>Lead Instructor</p>
-      </div>
-      <div class="team-member">
-        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Team Member">
-        <h3>Jean Moreau</h3>
-        <p>Curriculum Designer</p>
-      </div>
-      <div class="team-member">
-        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Team Member">
-        <h3>Sophie Martin</h3>
-        <p>Student Success Coach</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Testimonials -->
-  <section class="testimonials fade-in">
-  <h2>What Our Students Say</h2>
-
-  <div class="testimonial featured">
-    <div class="testimonial-box testimonial-right">
-      <img src="testimonial.jpg" alt="Priya" class="testimonial-img">
-      <div class="stars">★★★★★</div>
-      <p>
-        Salut! Je m’appelle Priya. J’ai vingt neuf ans 😅<br>
-        I am Priya (29), from Jagadhri, Haryana. I heard about Mrs. Shivani from one of my relatives. 
-        It’s been around a month only I started A1 level in her guidance, moreover, it’s her 22 years of experience 
-        that helps in learning small nuances about the language. I would say she is the best French teacher in the town. 
-        The experience to learn French with Shivani mam was extremely inspiring and helpful. 
-        The methods of teaching she used helped me grasp the foundation of the language in less than a year of time, 
-        which makes me extremely comfortable to communicate and write my French exams for better career and immigration.
-      </p>
-      <h4>- Priya, India</h4>
-    </div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Us - French Language Learning</title>
+    <link rel="stylesheet" href="aboutus.css" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar">
+     <div class="logo">
+   <img src="logo1.jpg" alt="Logo" class="logo-img"> 
+    French Language Learning
   </div>
+   <div class="hamburger" onclick="toggleMenu()">☰</div>
+       <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="courses.html">Courses</a>
+        <a href="contact.html">Contact</a>
+        <a href="blog.html">Blog</a>
+        <a href="about us.html">About Us</a>
+        <a href="more.html">More</a>
+        <a href="signincontent.html">Sign In</a>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero-section">
+      <div class="hero-content">
+        <h1 id="hero-title">About Us</h1>
+        <p id="hero-description">
+          Your partner in mastering the French language
+        </p>
+      </div>
+    </section>
+
+    <!-- Our Story -->
+    <section class="story fade-in" id="story-section">
+      <h2 id="story-title">Our Story</h2>
+      <p id="story-description">
+        Founded in 2020 by passionate French teachers and linguists, our
+        platform started as a small online class with just 10 students. Today,
+        we’ve grown into a vibrant community of thousands of learners worldwide,
+        supported by expert instructors and cutting-edge technology.
+      </p>
+    </section>
+
+    <!-- Mission & Vision -->
+    <section class="mission slide-up" id="mission-section">
+      <h2 id="mission-title">Our Mission</h2>
+      <p id="mission-description">
+        We are dedicated to making French learning accessible, interactive, and
+        fun for learners across the globe. Our mission is to help you achieve
+        fluency with engaging lessons and expert guidance.
+      </p>
+      <h2 id="vision-title">Our Vision</h2>
+      <p id="vision-description">
+        To build a global community of confident French speakers, empowering
+        people with the ability to connect through language and culture.
+      </p>
+    </section>
+
+    <!-- Achievements -->
+  <section class="achievements fade-in" id="achievements-section">
+  <h2 id="achievements-title">Our Achievements</h2>
+  <ul id="achievements-list">
+    <li>🏆 Recognized as a Leading Online French Learning Platform in 2024</li>
+    <li>🎓 High Success Rate: 90% of learners improve fluency within 6 months</li>
+    <li>🤝 Expert Instructors: Certified French teachers and native speakers</li>
+  </ul>
 </section>
 
- <div class="testimonial">
-     <div class="stars">★★★★★</div>
-    <p>
-      "Bonjour! I’m Aakriti from Brampton. I joined the platform to strengthen my basics before moving to Canada. 
-      The lessons were super interactive, and within months I was confident enough to hold conversations in French. 
-      It’s been a life-changing experience!"
-    </p>
-    <h4>- Aakriti, Brampton</h4>
-  </div>
+
+    <!-- Team Section -->
+    <section class="team slide-up" id="team-section">
+      <h2 id="team-title">Meet Our Team</h2>
+      <div class="team-container" id="team-container">
+        <div class="team-member">
+          <img
+            src="https://randomuser.me/api/portraits/women/65.jpg"
+            alt="Team Member"
+          />
+          <h3>Marie Dupont</h3>
+          <p>Lead Instructor</p>
+        </div>
+        <div class="team-member">
+          <img
+            src="https://randomuser.me/api/portraits/men/32.jpg"
+            alt="Team Member"
+          />
+          <h3>Jean Moreau</h3>
+          <p>Curriculum Designer</p>
+        </div>
+        <div class="team-member">
+          <img
+            src="https://randomuser.me/api/portraits/women/44.jpg"
+            alt="Team Member"
+          />
+          <h3>Sophie Martin</h3>
+          <p>Student Success Coach</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials fade-in" id="testimonials-section">
+      <h2 id="testimonials-title">What Our Students Say</h2>
+
+      <div class="testimonial featured">
+        <div class="testimonial-box testimonial-right">
+          <img src="testimonial.jpg" alt="Priya" class="testimonial-img" />
+          <div class="stars">★★★★★</div>
+          <p>
+            Salut! Je m’appelle Priya. J’ai vingt neuf ans 😅<br />
+            I am Priya (29), from Jagadhri, Haryana. I heard about Mrs. Shivani
+            from one of my relatives. It’s been around a month only I started A1
+            level in her guidance, moreover, it’s her 22 years of experience
+            that helps in learning small nuances about the language. I would say
+            she is the best French teacher in the town. The experience to learn
+            French with Shivani mam was extremely inspiring and helpful. The
+            methods of teaching she used helped me grasp the foundation of the
+            language in less than a year of time, which makes me extremely
+            comfortable to communicate and write my French exams for better
+            career and immigration.
+          </p>
+          <h4>- Priya, India</h4>
+        </div>
+      </div>
+
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p>
+          "Bonjour! I’m Aakriti from Brampton. I joined the platform to
+          strengthen my basics before moving to Canada. The lessons were super
+          interactive, and within months I was confident enough to hold
+          conversations in French. It’s been a life-changing experience!"
+        </p>
+        <h4>- Aakriti, Brampton</h4>
+      </div>
+
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p>
+          "I’m Ankur from Brampton. French was always a tough subject for me,
+          but this platform made it enjoyable. The practice exercises and
+          personalized support helped me achieve my dream of passing the DELF
+          exam. Highly recommended for serious learners."
+        </p>
+        <h4>- Ankur, Brampton</h4>
+      </div>
+
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p>
+          "I moved to Belgium for work, and learning French was a must. Thanks
+          to Shivani mam’s guidance, I quickly adapted to the environment here.
+          I can now communicate with my colleagues and locals with ease. This
+          platform truly bridges the gap for immigrants like me."
+        </p>
+        <h4>- Rahul, Belgium</h4>
+      </div>
+
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p>
+          "Hello, I’m Shivali from Canada. I wanted to learn French to boost my
+          career opportunities. The structured lessons, real-time interactions,
+          and cultural insights made learning French exciting. Now I feel more
+          confident in professional and casual conversations."
+        </p>
+        <h4>- Shivali, Canada</h4>
+      </div>
+
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p>
+          "This platform changed the way I learn languages. Within weeks, I was
+          speaking confidently!"
+        </p>
+        <h4>- Rahul, India</h4>
+      </div>
+    </section>
+
+    <!-- Call To Action -->
+    <section class="cta slide-up" id="cta-section">
+      <h2 id="cta-title">Join Our Global Community of Learners</h2>
+      <p id="cta-description">
+        Start your French learning journey today and open doors to new
+        opportunities.
+      </p>
+      <a href="signincontent.html" class="cta-btn" id="cta-btn">Get Started</a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="footer-section">
+      <p id="footer-text">
+        © 2025 French Language Learning | All Rights Reserved
+      </p>
+    </footer>
+
+    <!-- Scroll Animation Script -->
+    <script>
+ 
+     const mapping = {
+  // HERO
+  "hero-title-input": "hero-title",
+  "hero-description-input": "hero-description",
+  "hero-bg-input": "hero-section",
+
+  // STORY
+  "story-title-input": "story-title",
+  "story-description-input": "story-description",
+
+  // MISSION & VISION
+  "mission-title-input": "mission-title",
+  "mission-description-input": "mission-description",
+  "vision-title-input": "vision-title",
+  "vision-description-input": "vision-description",
+
+  // ACHIEVEMENTS
+  "achievements-title-input": "achievements-title",
+ 
+
+  // CTA
+  "cta-title-input": "cta-title",
+  "cta-description-input": "cta-description",
+
+  // FOOTER
+  "footer-text-input": "footer-text",
+};
+  function loadAboutUsContent() {
+  for (let key in mapping) {
+    const el = document.getElementById(mapping[key]);
+    const value = localStorage.getItem(key);
+
+    if (el && value) {
+      if (key === "hero-bg") {
+        el.style.backgroundImage = `url('${value}')`;
+      } else {
+        el.textContent = value;
+      }
+    }
+  }
+}
+
+      // Load on page load
+      document.addEventListener("DOMContentLoaded", () => {
+        loadAboutUsContent();
+
+        // Scroll animation
+        const elements = document.querySelectorAll(".fade-in, .slide-up");
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("show");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.2 }
+        );
+
+        elements.forEach((el) => observer.observe(el));
+      }
+      );
+      // Live update if adminEdit.html is open too
+      window.addEventListener("storage", loadAboutUsContent);
 
 
-  <!-- Ankur -->
-  <div class="testimonial">
-     <div class="stars">★★★★★</div>
-    <p>
-      "I’m Ankur from Brampton. French was always a tough subject for me, but this platform made it enjoyable. 
-      The practice exercises and personalized support helped me achieve my dream of passing the DELF exam. 
-      Highly recommended for serious learners."
-    </p>
-    <h4>- Ankur, Brampton</h4>
-  </div>
-
-  <!-- Rahul -->
-  <div class="testimonial">
-     <div class="stars">★★★★★</div>
-    <p>
-      "I moved to Belgium for work, and learning French was a must. Thanks to Shivani mam’s guidance, 
-      I quickly adapted to the environment here. I can now communicate with my colleagues and locals with ease. 
-      This platform truly bridges the gap for immigrants like me."
-    </p>
-    <h4>- Rahul, Belgium</h4>
-  </div>
-
-  <!-- Shivali -->
-  <div class="testimonial">
-     <div class="stars">★★★★★</div>
-    <p>
-      "Hello, I’m Shivali from Canada. I wanted to learn French to boost my career opportunities. 
-      The structured lessons, real-time interactions, and cultural insights made learning French exciting. 
-      Now I feel more confident in professional and casual conversations."
-    </p>
-    <h4>- Shivali, Canada</h4>
-  </div>
-    <!-- Other Testimonials -->
-    <div class="testimonial">
-         <div class="stars">★★★★★</div>
-      <p>"This platform changed the way I learn languages. Within weeks, I was speaking confidently!"</p>
-      <h4>- Rahul, India</h4>
-    </div>
-
-  </section>
-
-  <!-- Call To Action -->
-  <section class="cta slide-up">
-    <h2>Join Our Global Community of Learners</h2>
-    <p>Start your French learning journey today and open doors to new opportunities.</p>
-    <a href="signincontent.html" class="cta-btn">Get Started</a>
-  </section>
-
-  <!-- Footer -->
-  <footer>
-    <p>© 2025 French Language Learning | All Rights Reserved</p>
-  </footer>
-
-  <!-- Scroll Animation Script -->
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      const elements = document.querySelectorAll(".fade-in, .slide-up");
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("show");
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.2 });
-
-      elements.forEach(el => observer.observe(el));
-    });
-  </script>
-</body>
+      
+    </script>
+  </body>
 </html>

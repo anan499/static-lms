@@ -12,6 +12,19 @@ body {
   display: flex;
   flex-direction: column;
 }
+.logo {
+  display: flex;
+  align-items: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.logo-img {
+  height: 40px;   /* adjust size */
+  width: auto;
+  margin-right: 10px;  /* space between image and text */
+  border-radius: 8px;  /* optional: rounded corners */
+}
 
 /* =======================
    Navbar
@@ -200,14 +213,46 @@ footer .socials {
   gap: 20px;
 }
 
+/* Footer Social Icons */
 footer .socials a {
-  color: white;
-  font-size: 22px;
-  transition: transform 0.3s ease, color 0.3s ease;
   margin: 0 10px;
+  color: #fff;              /* default white */
+  transition: color 0.3s ease, transform 0.2s ease;
 }
+
+footer .socials a:hover {
+  transform: scale(1.2);    /* small zoom effect */
+}
+
+/* Individual hover colors */
+footer .socials a .fa-facebook:hover {
+  color: #1877f2;  /* Facebook Blue */
+}
+
+footer .socials a .fa-instagram:hover {
+  color: #e4405f;  /* Instagram Pink */
+}
+
+footer .socials a .fa-twitter:hover {
+  color: #1da1f2;  /* Twitter Blue */
+}
+
+footer .socials a .fa-linkedin:hover {
+  color: #0077b5;  /* LinkedIn Blue */
+}
+
+footer .socials a .fa-map-marked-alt:hover {
+  color: #ff5733;  /* Map Icon → Orange */
+}
+
+footer .socials a .fa-whatsapp:hover {
+  color: #25D366;  /* WhatsApp Green */
+}
+
 
 footer .socials a:hover {
   color: #f39c12;
   transform: scale(1.2);
 }
+
+

@@ -270,3 +270,16 @@ footer {
   color: white;
   font-size: 0.9rem;
 }
+.logo {
+  display: flex;
+  align-items: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.logo-img {
+  height: 40px;   /* adjust size */
+  width: auto;
+  margin-right: 10px;  /* space between image and text */
+  border-radius: 8px;  /* optional: rounded corners */
+}

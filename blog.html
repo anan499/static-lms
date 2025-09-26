@@ -11,7 +11,10 @@
   
   <!-- Navbar -->
   <nav class="navbar">
-    <div class="logo">🌍 French Learning Blog</div>
+   <div class="logo">
+   <img src="logo1.jpg" alt="Logo" class="logo-img"> 
+    French Language Learning
+  </div>
     <div class="hamburger" onclick="toggleMenu()">☰</div>
     <div class="nav-links" id="navLinks">
       <a href="index.html">Home</a>
@@ -35,16 +38,7 @@
   <!-- Blog Section -->
   <main class="container">
     <section class="blog-list" id="blog-container">
-      <!-- Static Blog Cards -->
-      <div class="blog-card">
-        <img src="https://images.unsplash.com/photo-1546412414-8035e1776cda?auto=format&fit=crop&w=600&q=80" alt="French Greetings">
-        <div class="content">
-          <h2>Mastering French Greetings</h2>
-          <p>Learn how to greet people in French like a native speaker with essential phrases such as Bonjour, Salut, and Bonsoir.</p>
-          <a href="greetings.html" class="btn">Read More</a>
-        </div>
-      </div>
-
+    
       <div class="blog-card">
         <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=600&q=80" alt="French Tips">
         <div class="content">
@@ -59,7 +53,7 @@
         <div class="content">
           <h2>Exploring French Culture</h2>
           <p>Dive into French traditions, food, and customs that will help you understand the language in its cultural context.</p>
-          <a href="greetings.html" class="btn">Read More</a>
+          <a href="blog_french tradition.html" class="btn">Read More</a>
         </div>
       </div>
       <!-- Dynamic blog posts from blog.json will load below -->
@@ -118,6 +112,8 @@
     }
 
     setDynamicGreeting();
+
+   
   </script>
 </body>
 </html>

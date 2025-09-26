@@ -1,0 +1,203 @@
+/* General layout */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  display: flex;
+  background: #f4f6f9;
+}
+
+/* Dashboard wrapper */
+.dashboard {
+  display: flex;
+  width: 100%;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 240px;
+  background: #2c3e50;
+  color: #ecf0f1;
+  min-height: 100vh;
+  padding: 20px;
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
+.sidebar h2 {
+  font-size: 20px;
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Links & toggles */
+.sidebar a,
+.menu-toggle {
+  display: block;
+  padding: 10px 15px;
+  border-radius: 6px;
+  text-decoration: none;
+  color: #ecf0f1;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.3s;
+}
+
+.sidebar a:hover,
+.menu-toggle:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Submenu */
+.menu-group {
+  margin-top: 5px;
+}
+
+.menu-toggle {
+  font-weight: bold;
+  width: 100%;
+  border: none;
+  outline: none;
+}
+
+.submenu {
+  display: none;
+  flex-direction: column;
+  margin-left: 10px;
+  gap: 6px;
+}
+
+.submenu.show {
+  display: flex;
+}
+
+.submenu a {
+  font-size: 14px;
+  padding: 8px 15px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+}
+
+.menu-toggle.open::after {
+  content: " ▲";
+  font-size: 12px;
+}
+.menu-toggle::after {
+  content: " ▼";
+  font-size: 12px;
+}
+
+/* Content area */
+.content {
+  margin-left: 260px;
+  padding: 30px;
+  width: calc(100% - 260px);
+}
+.content h1 {
+  margin-bottom: 20px;
+}
+
+/* Section cards */
+.card {
+  background: #fff;
+  padding: 20px;
+  margin-bottom: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+.card h2 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  font-size: 18px;
+  color: #2d3436;
+}
+
+/* Inputs */
+label {
+  display: block;
+  margin: 10px 0 5px;
+  font-weight: 500;
+}
+input, textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #dcdde1;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  font-size: 14px;
+  background: #fafafa;
+}
+input:focus, textarea:focus {
+  outline: none;
+  border-color: #0984e3;
+  background: #fff;
+}
+
+/* Save button */
+/* Save button */
+.save-btn {
+  display: block;
+  width: auto;              /* fit content */
+  background: #0984e3;
+  color: white;
+  padding: 10px 20px;       /* compact size */
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  margin: 20px auto;        /* centers horizontally */
+  transition: background 0.3s;
+}
+.save-btn:hover {
+  background: #74b9ff;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+ #faq-section {
+      margin-top: 30px;
+      background: #f0f8ff;
+      padding: 15px;
+      border-radius: 10px;
+    }
+    #faq-form {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 20px;
+    }
+    #faq-form input, #faq-form textarea, #faq-form button {
+      margin: 5px 0;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+    .faq-item {
+      background: #fff;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      position: relative;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .faq-item button {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      border: none;
+      border-radius: 5px;
+      padding: 5px 10px;
+      cursor: pointer;
+      color: #fff;
+    }
+    .faq-item button.edit { background: #1890ff; right: 80px; }
+    .faq-item button.delete { background: #ff4d4f; }

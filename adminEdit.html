@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin Panel - Update About Us & FAQ</title>
+  <link rel="stylesheet" href="adminEdit.css">
+  
+    /* FAQ Management Styles */
+   
+</head>
+<body>
+  <div class="dashboard">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2>Admin Panel</h2>
+      <nav>
+        <a href="index.html">🏠 Index</a>
+        <a href="courses.html">📚 Courses</a>
+
+        <!-- About Us with collapsible submenu -->
+        <div class="menu-group">
+          <button class="menu-toggle">ℹ️ About Us</button>
+          <div class="submenu">
+            <a href="#hero-section">Hero</a>
+            <a href="#story-section">Story</a>
+            <a href="#mission-section">Mission</a>
+            <a href="#vision-section">Vision</a>
+            <a href="#achievements-section">Achievements</a>
+            <a href="#cta-section">CTA</a>
+            <a href="#footer-section">Footer</a>
+          </div>
+        </div>
+
+        <a href="more.html">➕ More</a>
+        <a href="#faq-section">❓ FAQ</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="content">
+       <!-- HERO -->
+  <div class="form-section">
+    <h2>Hero Section</h2>
+    <label for="hero-title-input">Hero Title</label>
+    <input type="text" id="hero-title-input" />
+
+    <label for="hero-description-input">Hero Description</label>
+    <textarea id="hero-description-input"></textarea>
+
+    <label for="hero-bg-input">Hero Background Image URL</label>
+    <input type="text" id="hero-bg-input" placeholder="https://example.com/image.jpg"/>
+  </div>
+
+  <!-- STORY -->
+  <div class="form-section">
+    <h2>Our Story</h2>
+    <label for="story-title-input">Story Title</label>
+    <input type="text" id="story-title-input" />
+
+    <label for="story-description-input">Story Description</label>
+    <textarea id="story-description-input"></textarea>
+  </div>
+
+  <!-- MISSION & VISION -->
+  <div class="form-section">
+    <h2>Mission & Vision</h2>
+    <label for="mission-title-input">Mission Title</label>
+    <input type="text" id="mission-title-input" />
+
+    <label for="mission-description-input">Mission Description</label>
+    <textarea id="mission-description-input"></textarea>
+
+    <label for="vision-title-input">Vision Title</label>
+    <input type="text" id="vision-title-input" />
+
+    <label for="vision-description-input">Vision Description</label>
+    <textarea id="vision-description-input"></textarea>
+  </div>
+
+  <!-- TEAM -->
+  <div class="form-section">
+    <h2>Team Members</h2>
+    <div id="team-container"></div>
+    <button class="add-btn" type="button" onclick="addTeamMember()">+ Add Team Member</button>
+  </div>
+
+  <!-- TESTIMONIALS -->
+  <div class="form-section">
+    <h2>Testimonials</h2>
+    <div id="testimonials-container"></div>
+    <button class="add-btn" type="button" onclick="addTestimonial()">+ Add Testimonial</button>
+  </div>
+
+  <!-- CTA -->
+  <div class="form-section">
+    <h2>Call To Action</h2>
+    <label for="cta-title-input">CTA Title</label>
+    <input type="text" id="cta-title-input" />
+
+    <label for="cta-description-input">CTA Description</label>
+    <textarea id="cta-description-input"></textarea>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="form-section">
+    <h2>Footer</h2>
+    <label for="footer-text-input">Footer Text</label>
+    <input type="text" id="footer-text-input" />
+  </div>
+
+  <!-- SAVE BUTTON -->
+  <button class="save-btn" type="button" onclick="saveAll()">💾 Save All Changes</button>
+
+
+      <!-- FAQ Management Section -->
+      <section id="faq-section" class="card">
+        <h2>Manage FAQs</h2>
+        <form id="faq-form">
+          <input type="text" id="faq-question" placeholder="Enter Question" required>
+          <textarea id="faq-answer" rows="3" placeholder="Enter Answer" required></textarea>
+          <button type="submit">Add FAQ</button>
+        </form>
+        <div id="faq-list"></div>
+      </section>
+    
+
+
+  <script>
+    // Sidebar toggle for About Us
+    document.querySelectorAll(".menu-toggle").forEach(toggle => {
+      toggle.addEventListener("click", () => {
+        toggle.classList.toggle("open");
+        toggle.nextElementSibling.classList.toggle("show");
+      });
+    });
+
+    // Require admin login
+    if (localStorage.getItem("adminLoggedIn") !== "true") {
+      alert("Please log in first.");
+      window.location.href = "admin.html";
+    }
+
+    const form = document.getElementById("admin-form");
+
+    const mapping = {
+      "hero-title-input": "hero-title",
+      "hero-description-input": "hero-description",
+      "hero-bg-input": "hero-bg",
+
+      "story-title-input": "story-title",
+      "story-description-input": "story-description",
+
+      "mission-title-input": "mission-title",
+      "mission-description-input": "mission-description",
+
+      "vision-title-input": "vision-title",
+      "vision-description-input": "vision-description",
+
+      "cta-title-input": "cta-title",
+      "cta-description-input": "cta-description",
+
+      "footer-text-input": "footer-text"
+    };
+
+    function loadInputs() {
+      for (let key in mapping) {
+        const input = document.getElementById(key);
+        const value = localStorage.getItem(key);
+        if (input && value) input.value = value;
+      }
+
+      const team = JSON.parse(localStorage.getItem("team-members") || "[]");
+      team.forEach(member => addTeamMember(member));
+
+      const testimonials = JSON.parse(localStorage.getItem("testimonials") || "[]");
+      testimonials.forEach(t => addTestimonial(t));
+    }
+
+    // TEAM
+    function addTeamMember(data={name:"", role:"", img:""}) {
+      const container = document.getElementById("team-container");
+      const div = document.createElement("div");
+      div.className = "item-box";
+      div.innerHTML = `
+        <label>Name</label>
+        <input type="text" value="${data.name}" class="team-name"/>
+        <label>Role</label>
+        <input type="text" value="${data.role}" class="team-role"/>
+        <label>Image URL</label>
+        <input type="text" value="${data.img}" class="team-img"/>
+        <button class="remove-btn" type="button">Remove</button>
+      `;
+      div.querySelector(".remove-btn").onclick = () => div.remove();
+      container.appendChild(div);
+    }
+
+    function getTeamMembers() {
+      const team = [];
+      document.querySelectorAll("#team-container .item-box").forEach(div => {
+        team.push({
+          name: div.querySelector(".team-name").value,
+          role: div.querySelector(".team-role").value,
+          img: div.querySelector(".team-img").value
+        });
+      });
+      return team;
+    }
+
+    // TESTIMONIALS
+    function addTestimonial(data={name:"", location:"", stars:"★★★★★", feedback:"", img:""}) {
+      const container = document.getElementById("testimonials-container");
+      const div = document.createElement("div");
+      div.className = "item-box";
+      div.innerHTML = `
+        <label>Name</label>
+        <input type="text" value="${data.name}" class="testi-name"/>
+        <label>Location</label>
+        <input type="text" value="${data.location}" class="testi-location"/>
+        <label>Stars</label>
+        <input type="text" value="${data.stars}" class="testi-stars"/>
+        <label>Feedback</label>
+        <textarea class="testi-feedback">${data.feedback}</textarea>
+        <label>Image URL</label>
+        <input type="text" value="${data.img}" class="testi-img"/>
+        <button class="remove-btn" type="button">Remove</button>
+      `;
+      div.querySelector(".remove-btn").onclick = () => div.remove();
+      container.appendChild(div);
+    }
+
+    function getTestimonials() {
+      const testimonials = [];
+      document.querySelectorAll("#testimonials-container .item-box").forEach(div => {
+        testimonials.push({
+          name: div.querySelector(".testi-name").value,
+          location: div.querySelector(".testi-location").value,
+          stars: div.querySelector(".testi-stars").value,
+          feedback: div.querySelector(".testi-feedback").value,
+          img: div.querySelector(".testi-img").value
+        });
+      });
+      return testimonials;
+    }
+
+    // SAVE ALL
+    function saveAll() {
+      for (let key in mapping) {
+        const input = document.getElementById(key);
+        if (input) localStorage.setItem(key, input.value);
+      }
+      localStorage.setItem("team-members", JSON.stringify(getTeamMembers()));
+      localStorage.setItem("testimonials", JSON.stringify(getTestimonials()));
+      window.dispatchEvent(new Event("storage"));
+      alert("✅ Changes saved successfully!");
+    }
+
+    document.addEventListener("DOMContentLoaded", loadInputs);
+  
+ // FAQ Management
+    const faqForm = document.getElementById('faq-form');
+    const faqList = document.getElementById('faq-list');
+    let faqs = JSON.parse(localStorage.getItem('faqs')) || [];
+
+    function renderFAQs() {
+      faqList.innerHTML = '';
+      faqs.forEach((faq, index) => {
+        const div = document.createElement('div');
+        div.classList.add('faq-item');
+        div.innerHTML = `
+          <strong>Q:</strong> ${faq.question}<br>
+          <strong>A:</strong> ${faq.answer}
+          <button class="edit">Edit</button>
+          <button class="delete">Delete</button>
+        `;
+        div.querySelector('.edit').onclick = () => editFAQ(index);
+        div.querySelector('.delete').onclick = () => deleteFAQ(index);
+        faqList.appendChild(div);
+      });
+    }
+
+    function saveFAQs() {
+      localStorage.setItem('faqs', JSON.stringify(faqs));
+      renderFAQs();
+    }
+
+    function editFAQ(index) {
+      const faq = faqs[index];
+      document.getElementById('faq-question').value = faq.question;
+      document.getElementById('faq-answer').value = faq.answer;
+      faqs.splice(index, 1);
+      saveFAQs();
+    }
+
+    function deleteFAQ(index) {
+      if(confirm('Are you sure you want to delete this FAQ?')) {
+        faqs.splice(index, 1);
+        saveFAQs();
+      }
+    }
+
+    faqForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const question = document.getElementById('faq-question').value.trim();
+      const answer = document.getElementById('faq-answer').value.trim();
+      if(question && answer) {
+        faqs.push({ question, answer });
+        document.getElementById('faq-question').value = '';
+        document.getElementById('faq-answer').value = '';
+        saveFAQs();
+      }
+    });
+
+  </script>
+</body>
+</html>

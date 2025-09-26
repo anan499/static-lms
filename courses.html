@@ -1,188 +1,447 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Courses | French Learning</title>
-  <link rel="stylesheet" href="courses.css">
-</head>
-<body>
-  <!-- Navigation -->
-  <nav class="navbar">
-    <div class="logo">🌍 French Learning</div>
-    <div class="hamburger" onclick="toggleMenu()">☰</div>
-    <div class="nav-links" id="navLinks">
-      <a href="index.html">Home</a>
-      <a href="courses.html" class="active">Courses</a>
-      <a href="contact.html">Contact</a>
-      <a href="blog.html">Blog</a>
-      <a href="about us.html">About Us</a>
-      <a href="more.html">More</a>
-      <a href="signincontent.html">Sign In</a>
-    </div>
-  </nav>
-
-  <!-- 🔎 Search & Filter -->
-  <div class="course-controls">
-    <input type="text" id="searchInput" placeholder="Search courses...">
-    <div class="filters">
-      <button class="filter-btn active" data-filter="all">All</button>
-      <button class="filter-btn" data-filter="beginner">Beginner</button>
-      <button class="filter-btn" data-filter="intermediate">Intermediate</button>
-      <button class="filter-btn" data-filter="advanced">Advanced</button>
-    </div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Courses | French Learning</title>
+    <link rel="stylesheet" href="courses.css" />
+    </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar">
+     <div class="logo">
+   <img src="logo1.jpg" alt="Logo" class="logo-img"> 
+    French Language Learning
   </div>
-
-  <!-- Hero Section -->
-  <header class="hero">
-    <h1>🇫🇷 Explore Our French Courses</h1>
-    <p>Choose the right course that matches your level and start learning today.</p>
-  </header>
-
-  <!-- Courses Section -->
-  <section class="courses">
-    <div class="course-card" data-level="beginner">
-      <h2>French for Travelers</h2>
-      <p>Learn essential phrases, greetings, and directions useful for traveling in France.</p>
-      <div class="rating">⭐⭐⭐⭐☆ (100+ students)</div>
-      <button onclick="enrollCourse('French for Travelers')">Enroll</button>
-      <button class="preview-btn" onclick="showPreview('French for Travelers','6 weeks','Free','Learn essential phrases, greetings, and directions useful for traveling in France.')">Preview</button>
-    </div>
-
-    <div class="course-card" data-level="intermediate">
-      <h2>Business French</h2>
-      <p>Focus on professional vocabulary, emails, and meetings to work in a French-speaking environment.</p>
-      <div class="rating">⭐⭐⭐⭐☆ (300+ students)</div>
-      <button onclick="enrollCourse('Business French')">Enroll</button>
-      <button class="preview-btn" onclick="showPreview('Business French','8 weeks','$49','Professional vocabulary, emails, and meetings to work in French business settings.')">Preview</button>
-    </div>
-
-    <div class="course-card" data-level="advanced">
-      <h2>French Literature</h2>
-      <p>Dive into French novels, poetry, and drama while improving your reading comprehension.</p>
-      <div class="rating">⭐⭐⭐⭐☆ (200+ students)</div>
-      <button onclick="enrollCourse('French Literature')">Enroll</button>
-      <button class="preview-btn" onclick="showPreview('French Literature','12 weeks','$79','Dive into novels, poetry, and drama while improving comprehension.')">Preview</button>
-      
-    </div>
-
-    <div class="course-card" data-level="beginner">
-      <h2>French Pronunciation Mastery</h2>
-      <p>Perfect your accent and pronunciation with guided audio and video lessons.</p>
-      <div class="rating">⭐⭐⭐⭐☆ (150+ students)</div>
-      <button onclick="enrollCourse('French Pronunciation Mastery')">Enroll</button>
-      <button class="preview-btn" onclick="showPreview('French Pronunciation Mastery','5 weeks','$29','Perfect your accent and pronunciation with guided audio and video lessons.')">Preview</button>
-    </div>
-  </section>
+      <div class="hamburger" onclick="toggleMenu()">☰</div>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="courses.html" class="active">Courses</a>
+        <a href="contact.html">Contact</a>
+        <a href="blog.html">Blog</a>
+        <a href="about us.html">About Us</a>
+        <a href="more.html">More</a>
+        <a href="signincontent.html">Sign In</a>
+      </div>
+    </nav>
 
   
-<!-- Modal -->
-<div id="courseModal" class="modal">
-  <div class="modal-content">
-    <!-- ❌ Close Icon -->
-    <span class="close-icon" id="closeIcon">&times;</span>
-    
-    <h2 id="modalTitle"></h2>
-    <p><strong>Duration:</strong> <span id="modalDuration"></span></p>
-    <p><strong>Price:</strong> 
-  <span id="modalPrice" class="price-tag" onclick="buyCourse()"></span>
-</p>
 
-    <p id="modalDesc"></p>
+    <!-- Search & Filter -->
+    <div class="course-controls">
+    <select id="countrySelect">
+    <option value="INR" selected>India 🇮🇳</option>
+    <option value="EUR">France 🇫🇷</option>
+    <option value="CAD">Canada 🇨🇦</option>
+  </select>
+      <input type="text" id="searchInput" placeholder="Search courses..." />
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="beginner">Beginner</button>
+        <button class="filter-btn" data-filter="intermediate">
+          Intermediate
+        </button>
+        <button class="filter-btn" data-filter="advanced">Advanced</button>
+      </div>
+    </div>
 
-    <button class="close-btn" onclick="closePreview()">Close</button>
-  </div>
-</div>
+    <!-- Hero Section -->
+    <header class="hero">
+      <h1>🇫🇷 Explore Our French Courses</h1>
+      <p>
+        Choose the right course that matches your level and start learning
+        today.
+      </p>
+    </header>
 
-  <!-- Footer -->
-  <footer>
-    <p>© 2025 French Learning | All Rights Reserved</p>
-  </footer>
+    <!-- Courses Section -->
+    <section class="courses">
+      <!-- Beginner course example -->
+      <div class="course-card" data-level="beginner">
+        <h2>French for Travelers</h2>
+        <p>
+          Learn essential phrases, greetings, and directions useful for
+          traveling in France.
+        </p>
+        <div class="rating">⭐⭐⭐⭐⭐ (100+ students)</div>
+        <button onclick="enrollCourse('French for Travelers')">Enroll</button>
+        <button
+          class="preview-btn"
+          onclick="showPreview('French for Travelers','6 weeks','Free','Learn essential phrases, greetings, and directions useful for traveling in France.')"
+        >
+          Preview
+        </button>
+        <button class="syllabus-btn" onclick="openSyllabus('travelers')">
+          View Syllabus
+        </button>
+      </div>
 
-  <script>
-    function toggleMenu() {
-      document.getElementById("navLinks").classList.toggle("active");
-    }
+      <div class="course-card" data-level="intermediate">
+        <h2>Business French</h2>
+        <p>
+          Focus on professional vocabulary, emails, and meetings to work in a
+          French-speaking environment.
+        </p>
+        <div class="rating">⭐⭐⭐⭐⭐ (300+ students)</div>
+        <button onclick="enrollCourse('Business French')">Enroll</button>
+        <button
+          class="preview-btn"
+          onclick="showPreview('Business French','8 weeks','$49','Professional vocabulary, emails, and meetings to work in French business settings.')"
+        >
+          Preview
+        </button>
+        <button class="syllabus-btn" onclick="openSyllabus('business')">
+          View Syllabus
+        </button>
+      </div>
 
-    // 🎯 Enroll
-    function enrollCourse(courseName) {
-      localStorage.setItem("selectedCourse", courseName);
-      window.location.href = "signincontent.html"; 
-    }
+      <div class="course-card" data-level="beginner">
+        <h2>A1 - Beginner French</h2>
+        <p>
+          Start your French journey with basics: greetings, simple grammar, and
+          everyday vocabulary.
+        </p>
+        <div class="rating">⭐⭐⭐⭐⭐ (180+ students)</div>
+        <button onclick="enrollCourse('A1 - Beginner French')">Enroll</button>
+        <button
+          class="preview-btn"
+          onclick="showPreview('A1 - Beginner French','6 weeks','Free','Start your French journey with basics: greetings, simple grammar, and everyday vocabulary.')"
+        >
+          Preview
+        </button>
+        <button class="syllabus-btn" onclick="openSyllabus('a1')">
+          View Syllabus
+        </button>
+      </div>
+      <div class="course-card" data-level="beginner">
+        <h2>A2 - Elementary French</h2>
+        <p>
+          Build on basics with past tense, common expressions, and simple
+          conversations.
+        </p>
+        <div class="rating">⭐⭐⭐⭐⭐ (160+ students)</div>
+        <button onclick="enrollCourse('A2 - Elementary French')">Enroll</button>
+        <button
+          class="preview-btn"
+          onclick="showPreview('A2 - Elementary French','8 weeks','$39','Build on basics with past tense, common expressions, and simple conversations.')"
+        >
+          Preview
+        </button>
+        <button class="syllabus-btn" onclick="openSyllabus('a2')">
+          View Syllabus
+        </button>
+      </div>
 
-    // 🔎 Search Courses
-    const searchInput = document.getElementById("searchInput");
-    const courseCards = document.querySelectorAll(".course-card");
+      <div class="course-card" data-level="intermediate">
+        <h2>B1 - Intermediate French</h2>
+        <p>
+          Develop your speaking and writing skills with more complex grammar and
+          vocabulary.
+        </p>
+        <div class="rating">⭐⭐⭐⭐⭐ (140+ students)</div>
+        <button onclick="enrollCourse('B1 - Intermediate French')">
+          Enroll
+        </button>
+        <button
+          class="preview-btn"
+          onclick="showPreview('B1 - Intermediate French','10 weeks','$59','Develop your speaking and writing skills with more complex grammar and vocabulary.')"
+        >
+          Preview
+        </button>
+        <button class="syllabus-btn" onclick="openSyllabus('intermediate')">
+          View Syllabus
+        </button>
+      </div>
 
-    searchInput.addEventListener("keyup", () => {
-      const searchValue = searchInput.value.toLowerCase();
-      courseCards.forEach(card => {
-        const title = card.querySelector("h2").textContent.toLowerCase();
-        card.style.display = title.includes(searchValue) ? "block" : "none";
-      });
-    });
+      <div class="course-card" data-level="intermediate">
+        <h2>B2 - Upper-Intermediate French</h2>
+        <p>
+          Enhance fluency with advanced grammar, idiomatic expressions, and
+          cultural topics.
+        </p>
+        <div class="rating">⭐⭐⭐⭐⭐ (120+ students)</div>
+        <button onclick="enrollCourse('B2 - Upper-Intermediate French')">
+          Enroll
+        </button>
+        <button
+          class="preview-btn"
+          onclick="showPreview('B2 - Upper-Intermediate French','12 weeks','$69','Enhance fluency with advanced grammar, idiomatic expressions, and cultural topics.')"
+        >
+          Preview
+        </button>
+        <button class="syllabus-btn" onclick="openSyllabus('b2')">
+          View Syllabus
+        </button>
+      </div>
 
-    // 🎯 Filter Courses
-    const filterBtns = document.querySelectorAll(".filter-btn");
-    filterBtns.forEach(btn => {
-      btn.addEventListener("click", () => {
-        filterBtns.forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        const filter = btn.getAttribute("data-filter");
-        courseCards.forEach(card => {
-          if (filter === "all" || card.dataset.level === filter) {
-            card.style.display = "block";
-          } else {
-            card.style.display = "none";
-          }
+      <!-- Add more courses as needed -->
+    </section>
+
+    <!-- Modal for syllabus -->
+    <div id="syllabusModal" class="syllabus-modal">
+      <div class="syllabus-content">
+        <span class="close-syllabus" onclick="closeSyllabus()">&times;</span>
+        <h3 id="syllabusTitle"></h3>
+        <ul id="syllabusList"></ul>
+      </div>
+    </div>
+
+    <!-- Course Preview Modal -->
+    <div id="courseModal" class="modal">
+      <div class="modal-content">
+        <span class="close-icon" id="closeIcon">&times;</span>
+        <h2 id="modalTitle"></h2>
+        <p><strong>Duration:</strong> <span id="modalDuration"></span></p>
+        <p>
+          <strong>Price:</strong>
+          <span id="modalPrice" class="price-tag" onclick="buyCourse()"></span>
+        </p>
+        <p id="modalDesc"></p>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <p>© 2025 French Learning | All Rights Reserved</p>
+    </footer>
+
+    <script>
+      // Navigation toggle
+      function toggleMenu() {
+        document.getElementById("navLinks").classList.toggle("active");
+      }
+
+      // Enroll
+      function enrollCourse(courseName) {
+        localStorage.setItem("selectedCourse", courseName);
+        window.location.href = "signincontent.html";
+      }
+
+      // Search
+      const searchInput = document.getElementById("searchInput");
+      const courseCards = document.querySelectorAll(".course-card");
+      searchInput.addEventListener("keyup", () => {
+        const searchValue = searchInput.value.toLowerCase();
+        courseCards.forEach((card) => {
+          const title = card.querySelector("h2").textContent.toLowerCase();
+          card.style.display = title.includes(searchValue) ? "block" : "none";
         });
       });
-    });
 
-    // 📌 Modal Preview
-   function showPreview(title, duration, price, desc) {
-  document.getElementById("modalTitle").textContent = title;
-  document.getElementById("modalDuration").textContent = duration;
-  document.getElementById("modalPrice").textContent = price;
-  document.getElementById("modalDesc").textContent = desc;
-  document.getElementById("courseModal").style.display = "flex";
-  document.getElementById("modalPrice").setAttribute("data-price", price);
+      // Filter
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filterBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const filter = btn.getAttribute("data-filter");
+          courseCards.forEach((card) => {
+            if (filter === "all" || card.dataset.level === filter) {
+              card.style.display = "block";
+            } else {
+              card.style.display = "none";
+            }
+          });
+        });
+      });
 
-}
+      // Course Preview Modal
+      function showPreview(title, duration, price, desc) {
+        document.getElementById("modalTitle").textContent = title;
+        document.getElementById("modalDuration").textContent = duration;
+        document.getElementById("modalPrice").textContent = price;
+        document.getElementById("modalDesc").textContent = desc;
+        document.getElementById("courseModal").style.display = "flex";
+        document.getElementById("modalPrice").setAttribute("data-price", price);
+      }
 
-function closePreview() {
-  document.getElementById("courseModal").style.display = "none";
-}
-function buyCourse() {
-  const price = document.getElementById("modalPrice").getAttribute("data-price");
+      function closePreview() {
+        document.getElementById("courseModal").style.display = "none";
+      }
 
-  if (!price) {
-    alert("⚠️ Price not available.");
-    return;
-  }
+      function buyCourse() {
+        const price = document
+          .getElementById("modalPrice")
+          .getAttribute("data-price");
+        if (!price) {
+          alert("⚠️ Price not available.");
+          return;
+        }
+        if (price.toLowerCase() === "free") {
+          alert("✅ This course is free!");
+        } else {
+          window.location.href =
+            "payment.html?amount=" + encodeURIComponent(price);
+        }
+      }
 
-  if (price.toLowerCase() === "free") {
-    alert("✅ This course is free! You can enroll without payment.");
-  } else {
-    alert("💳 Redirecting to payment page for " + price);
-    // Example: redirect to a payment page with price parameter
-    window.location.href = "payment.html?amount=" + encodeURIComponent(price);
-  }
-}
+      document
+        .getElementById("closeIcon")
+        .addEventListener("click", closePreview);
+      window.onclick = function (event) {
+        const modal = document.getElementById("courseModal");
+        if (event.target === modal) closePreview();
+      };
 
+      // Syllabus Modal Data
+      const syllabusData = {
+        travelers: {
+          title: "French for Travelers",
+          items: [
+            "Essential phrases and greetings",
+            "Directions and transport vocabulary",
+            "Eating out and shopping",
+            "Cultural tips and etiquette",
+            "Basic conversation practice",
+          ],
+        },
+        business: {
+          title: "Business French",
+          items: [
+            "Professional vocabulary",
+            "Emails and business communication",
+            "Meetings and presentations",
+            "Negotiations and contracts",
+            "Workplace culture and etiquette",
+          ],
+        },
 
+        intermediate: {
+          title: "B1 - Intermediate French",
+          items: [
+            "Review and reinforcement of A2 grammar and vocabulary",
+            "Mastering past tenses: imparfait vs passé composé",
+            "Future tense and expressing plans",
+            "Conditional mood: expressing wishes and hypothetical situations",
+            "Subjunctive mood introduction: expressing doubt, emotion, necessity",
+            "Expanding vocabulary for work, travel, and social interactions",
+            "Describing experiences, events, and personal opinions",
+            "Complex sentence structures and connectors (because, although, despite)",
+            "Expressing cause and effect, contrast, and consequence",
+            "Understanding and using indirect speech and reported commands",
+            "Writing formal and informal letters/emails",
+            "Developing listening skills with authentic French audio and videos",
+            "Conversational practice: debates, presentations, and discussions",
+            "French culture: history, cinema, and traditions",
+          ],
+        },
+        b2: {
+          title: "B2 - Upper-Intermediate French",
+          items: [
+            "Advanced grammar: subjunctive mood in complex sentences",
+            "Nuanced use of tenses: past anterior, pluperfect, conditional perfect",
+            "Mastering idiomatic expressions and colloquial language",
+            "Expanding vocabulary on abstract topics: politics, environment, society",
+            "Advanced reading comprehension: newspapers, essays, literature excerpts",
+            "Writing: argumentative essays, reports, and formal correspondence",
+            "Listening to diverse French accents and faster speech",
+            "Participating in debates, discussions, and presentations",
+            "Analyzing French culture: history, cinema, arts, and social issues",
+            "Understanding and using rhetorical devices and stylistic nuances",
+            "Expressing complex ideas clearly and persuasively",
+            "Preparation for DELF B2 exam format and practice",
+          ],
+        },
+        a1: {
+          title: "A1 - Beginner French",
+          items: [
+            "Numbers, days, months, and dates",
+            "Introducing yourself and others",
+            "Common verbs: être, avoir, aller, faire",
+            "Simple sentence structure and questions",
+            "Basic vocabulary: family, colors, food, daily activities",
+            "Describing people and objects",
+            "Talking about likes, dislikes, and preferences",
+            "Introduction to present tense conjugation",
+            "Common prepositions and basic negation",
+            "Simple dialogues for everyday situations",
+          ],
+        },
+        a2: {
+          title: "A2 - Elementary French",
+          items: [
+            "Review of A1 topics and vocabulary expansion",
+            "Past tense introduction: passé composé with avoir and être",
+            "Describing daily routines and habits",
+            "Talking about weather and seasons",
+            "Giving directions and using common prepositions",
+            "Ordering food and drinks in restaurants",
+            "Expressing likes, dislikes, and preferences in more detail",
+            "Talking about family, hobbies, and leisure activities",
+            "Introduction to reflexive verbs",
+            "Comparisons and expressing opinions",
+            "Making plans and invitations",
+            "Asking and giving advice",
+            "Introduction to near future tense",
+            "Simple conversations for everyday interactions",
+          ],
+        },
+      };
 
-// Make ❌ cross button work
-document.getElementById("closeIcon").addEventListener("click", closePreview);
+      // Open syllabus modal
+      function openSyllabus(courseKey) {
+        const modal = document.getElementById("syllabusModal");
+        const title = document.getElementById("syllabusTitle");
+        const list = document.getElementById("syllabusList");
 
-// Optional: close modal when clicking outside
-window.onclick = function(event) {
-  const modal = document.getElementById("courseModal");
-  if (event.target === modal) {
-    closePreview();
-  }
+        title.textContent = syllabusData[courseKey].title;
+        list.innerHTML = syllabusData[courseKey].items
+          .map((item) => `<li>${item}</li>`)
+          .join("");
+
+        modal.style.display = "flex";
+      }
+
+      function closeSyllabus() {
+        document.getElementById("syllabusModal").style.display = "none";
+      }
+
+      window.addEventListener("click", (e) => {
+        const modal = document.getElementById("syllabusModal");
+        if (e.target === modal) closeSyllabus();
+      });
+const currencyRates = {
+  INR: 82,   
+  EUR: 1,    // 1 USD = 1 EUR
+  CAD: 1.36  // 1 USD = 1.36 CAD
 };
 
-  </script>
-</body>
+// Currency symbols
+const currencySymbols = {
+  INR: "₹",
+  EUR: "€",
+  CAD: "C$"
+};
+
+// Track selected country
+let selectedCountry = document.getElementById("countrySelect").value;
+
+// Update selectedCountry on change
+document.getElementById("countrySelect").addEventListener("change", (e) => {
+  selectedCountry = e.target.value;
+});
+
+// Modify showPreview function to convert price
+function showPreview(title, duration, price, desc) {
+  document.getElementById("modalTitle").textContent = title;
+  document.getElementById("modalDuration").textContent = duration;
+  document.getElementById("modalDesc").textContent = desc;
+
+  let displayPrice = price;
+
+  if (price.toLowerCase() !== "free") {
+    const priceNumber = parseFloat(price.replace(/[^0-9.]/g, '')); // remove $ or other symbols
+    const convertedPrice = (priceNumber * currencyRates[selectedCountry]).toFixed(2);
+    displayPrice = `${currencySymbols[selectedCountry]}${convertedPrice}`;
+  }
+
+  document.getElementById("modalPrice").textContent = displayPrice;
+  document.getElementById("modalPrice").setAttribute("data-price", displayPrice);
+
+  document.getElementById("courseModal").style.display = "flex";
+}
+
+
+    </script>
+  </body>
 </html>
